@@ -1,0 +1,756 @@
+﻿/* Общие стили и переменные */
+:root {
+    /* Основная цветовая палитра - более современные оттенки */
+    --primary-color: #2563eb; /* Яркий синий */
+    --primary-hover-color: #1d4ed8; /* Темнее при наведении */
+    --primary-light-color: #dbeafe; /* Очень светлый для фона */
+    --secondary-color: #4b5563; /* Серый для второстепенного */
+    --secondary-hover-color: #374151;
+    --background-color: #f9fafb; /* Светлый фон страницы */
+    --card-background: #ffffff;
+    --border-color: #e5e7eb; /* Мягкий серый для границ */
+    --text-color: #1f2937; /* Почти чёрный для основного текста */
+    --text-muted: #6b7280; /* Приглушённый текст */
+    --heading-color: #1e3a8a; /* Тёмно-синий для заголовков */
+    --error-color: #ef4444; /* Красный */
+    --success-color: #10b981; /* Зелёный */
+    --warning-color: #f59e0b; /* Жёлтый для редактирования */
+    --info-color: #06b6d4; /* Бирюзовый для деталей */
+    --disabled-color: #9ca3af;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --border-radius: 8px; /* Чуть больше скругление */
+    --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --box-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --transition-speed: 0.2s;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Класс для скрытия элементов */
+.hidden {
+    display: none !important;
+}
+
+.page-container {
+    width: 100%;
+    max-width: 1200px; /* Увеличили максимальную ширину */
+    padding: 24px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+    color: var(--heading-color);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    font-size: 2rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+/* Стили форм аутентификации (Login/Register) */
+
+.auth-form-container {
+    background-color: var(--card-background);
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    transition: box-shadow var(--transition-speed);
+}
+
+    .auth-form-container:hover {
+        box-shadow: var(--box-shadow-hover);
+    }
+
+    .auth-form-container h2 {
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+        color: var(--text-color);
+        font-size: 0.95rem;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="password"],
+    .form-group input[type="number"],
+    .form-group input[type="date"],
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+        background-color: #fff;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+/* Стили для кнопок */
+.btn-primary,
+.btn-secondary,
+.btn-edit,
+.btn-details,
+.btn-close-plan,
+.btn-analyze,
+.btn-add-transaction,
+.btn-delete-category {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 1.25rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    text-decoration: none;
+    white-space: nowrap;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+    width: 100%;
+}
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover-color);
+        transform: translateY(-1px);
+        box-shadow: var(--box-shadow-hover);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+.btn-secondary {
+    background-color: white;
+    color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+}
+
+    .btn-secondary:hover {
+        background-color: #f9fafb;
+        border-color: var(--secondary-color);
+        transform: translateY(-1px);
+    }
+
+/* Кнопки действий в таблице планов */
+.plan-actions button {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 6px;
+    margin-right: 0.5rem;
+    font-weight: 500;
+}
+
+.btn-edit {
+    background-color: var(--warning-color);
+    color: #1f2937;
+    border: none;
+}
+
+    .btn-edit:hover {
+        background-color: #e07b0c;
+        transform: translateY(-1px);
+    }
+
+.btn-details {
+    background-color: var(--info-color);
+    color: white;
+}
+
+    .btn-details:hover {
+        background-color: #0891b2;
+    }
+
+.btn-close-plan {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+    .btn-close-plan:hover {
+        background-color: var(--secondary-hover-color);
+    }
+
+.btn-analyze {
+    background-color: var(--success-color);
+    color: white;
+}
+
+    .btn-analyze:hover {
+        background-color: #0f9e7a;
+    }
+
+.auth-switch {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+    .auth-switch a {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+/* Главное окно (Dashboard) */
+
+.main-header {
+    background-color: var(--card-background);
+    padding: 1rem 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: -0.025em;
+}
+
+.left-header-group {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    gap: 1rem;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #f3f4f6;
+    padding: 0.5rem 1rem;
+    border-radius: 40px;
+    transition: background-color var(--transition-speed);
+}
+
+    .user-profile:hover {
+        background-color: #e5e7eb;
+    }
+
+.username {
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.user-icon {
+    font-size: 1.25rem;
+    background-color: var(--primary-color);
+    color: white;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+.dashboard-content h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.plans-table-container {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow-x: auto;
+}
+
+#plans-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.95rem;
+}
+
+    #plans-table th,
+    #plans-table td {
+        padding: 1rem 1rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    #plans-table th {
+        background-color: #f9fafb;
+        font-weight: 600;
+        color: var(--text-color);
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    #plans-table tbody tr:hover {
+        background-color: #f9fafb;
+        transition: background-color var(--transition-speed);
+    }
+
+    #plans-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+.plan-title {
+    font-weight: 600;
+    color: var(--heading-color);
+}
+
+.plan-date-range {
+    white-space: nowrap;
+    color: var(--text-muted);
+}
+
+.plan-actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+    .plan-actions .btn-analyze.hidden {
+        display: none;
+    }
+
+/* Окно Формы Плана (Create/Edit Plan) */
+.plan-form-container {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#plan-form-title {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.date-range-picker .date-inputs {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+    .date-range-picker .date-inputs > div {
+        flex: 1 1 200px;
+    }
+
+.date-range-picker label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+/* Стили для добавления категорий */
+#categories-list {
+    margin: 1.5rem 0;
+}
+
+    #categories-list .category-item {
+        background-color: #f9fafb;
+        padding: 1.25rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        transition: box-shadow var(--transition-speed);
+    }
+
+        #categories-list .category-item:hover {
+            box-shadow: var(--box-shadow);
+        }
+
+.category-item .category-inputs {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 300px;
+}
+
+.category-item select,
+.category-item input[type="text"],
+.category-item input[type="number"] {
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    background-color: white;
+}
+
+.category-item select {
+    flex: 0 0 140px;
+}
+
+.category-item input[type="text"] {
+    flex: 2 1 200px;
+}
+
+.category-item input[type="number"] {
+    flex: 0 1 120px;
+}
+
+.btn-delete-category {
+    background-color: white;
+    color: var(--error-color);
+    border: 1px solid var(--error-color);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+}
+
+    .btn-delete-category:hover {
+        background-color: var(--error-color);
+        color: white;
+        border-color: var(--error-color);
+        transform: translateY(-1px);
+    }
+
+#add-category-btn {
+    margin-top: 0.5rem;
+    width: auto;
+    display: inline-flex;
+    background-color: var(--primary-light-color);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    font-weight: 500;
+}
+
+    #add-category-btn:hover {
+        background-color: var(--primary-color);
+        color: white;
+    }
+
+.form-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+/* Окно Подробностей Плана (Plan Details) */
+
+.plan-details-container {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+    .plan-details-container h2 {
+        text-align: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .plan-details-container p {
+        text-align: center;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+        font-size: 1rem;
+    }
+
+#categories-details-list .category-detail-item {
+    background-color: #f9fafb;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    transition: box-shadow var(--transition-speed);
+}
+
+    #categories-details-list .category-detail-item:hover {
+        box-shadow: var(--box-shadow);
+    }
+
+.category-info {
+    flex: 1;
+}
+
+    .category-info .category-name {
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: block;
+        margin-bottom: 0.25rem;
+        color: var(--heading-color);
+    }
+
+    .category-info span {
+        margin-right: 1.5rem;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .category-info .category-spent {
+        color: var(--error-color);
+        font-weight: 600;
+    }
+
+.btn-add-transaction {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--border-radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: none;
+    transition: all var(--transition-speed);
+    white-space: nowrap;
+}
+
+    .btn-add-transaction:hover {
+        background-color: var(--primary-hover-color);
+        transform: translateY(-1px);
+        box-shadow: var(--box-shadow-hover);
+    }
+
+/* Окно Добавления Транзакции (Add Transaction) */
+
+.transaction-form-container {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+#add-transaction-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--heading-color);
+}
+
+.transaction-form-container .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.transaction-form-container textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Улучшения для адаптивности */
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+    }
+
+    .site-title {
+        text-align: center;
+    }
+
+    .left-header-group {
+        justify-content: center;
+    }
+
+    .user-profile {
+        margin-left: 0;
+    }
+
+    .auth-form-container,
+    .plan-form-container,
+    .transaction-form-container {
+        padding: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+        font-size: 1rem;
+    }
+
+    #plans-table {
+        font-size: 0.875rem;
+    }
+
+        #plans-table th,
+        #plans-table td {
+            padding: 0.75rem;
+        }
+
+    .plan-actions {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+        .plan-actions button {
+            width: 100%;
+            margin-right: 0;
+        }
+
+    .date-range-picker .date-inputs {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .category-item .category-inputs {
+        flex-direction: column;
+    }
+
+    .category-item select,
+    .category-item input[type="text"],
+    .category-item input[type="number"] {
+        width: 100%;
+    }
+
+    .btn-delete-category {
+        width: 100%;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+        .form-actions .btn-primary,
+        .form-actions .btn-secondary {
+            width: 100%;
+        }
+
+    #categories-details-list .category-detail-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .category-info span {
+        display: block;
+        margin-right: 0;
+        margin-bottom: 0.25rem;
+    }
+
+    .btn-add-transaction {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .page-container {
+        padding: 16px;
+    }
+
+    .auth-form-container,
+    .plan-form-container,
+    .transaction-form-container {
+        padding: 1.25rem;
+    }
+
+    .user-profile {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Дополнительные улучшения доступности */
+:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Плавный скролл */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Стили для сообщений об ошибках/успехах (если появятся) */
+.error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.success-message {
+    color: var(--success-color);
+    font-size: 0.875rem;
+}
